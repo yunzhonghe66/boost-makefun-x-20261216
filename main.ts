@@ -35,6 +35,11 @@ if (new Set(posts).size !== posts.length) {
   console.error('POSTS.json lists a post twice');
   process.exit(1);
 }
+const handles = new Set(posts.map((post) => (post as string).split('/')[3].toLowerCase()));
+if (handles.size !== 1) {
+  console.error('POSTS.json posts must all come from one X account');
+  process.exit(1);
+}
 
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(sourcePath, join(outputDir, 'POSTS.json'));
